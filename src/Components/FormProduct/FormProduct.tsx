@@ -1,11 +1,22 @@
 import { type SubmitEvent} from "react";
-import {Button, Stack, TextField} from "@mui/material";
+import {
+    Button,
+    FormControl,
+    InputLabel,
+    MenuItem,
+    Select,
+    type SelectChangeEvent,
+    Stack,
+    TextField
+} from "@mui/material";
 import {type ChangeEvent, useState} from "react";
-import type {Product} from "../../types.ts";
+import type {Product, ProductType} from "../../types.ts";
 
 interface Props {
     onSubmit: (product: Product) => void;
 }
+
+const PRODUCT_TYPES: ProductType[] = ['All', 'Fruits', 'Vegetables', 'Dairy Products', 'Meat', 'Bakery'];
 
 
 const FormProduct = ({ onSubmit }: Props) => {
@@ -15,7 +26,15 @@ const FormProduct = ({ onSubmit }: Props) => {
         description: "",
         posterUrl: "",
         price: 0,
+        type: "All",
     });
+
+    const handleSelectChange = (e: SelectChangeEvent<ProductType>) => {
+        setForm(prev => ({
+            ...prev,
+            type: e.target.value as ProductType
+        }));
+    };
 
     const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
@@ -30,6 +49,24 @@ const FormProduct = ({ onSubmit }: Props) => {
     return (
         <form onSubmit={handleSubmit}>
             <Stack spacing={2} sx={{width:"50%", margin: "0 auto"}}>
+                <FormControl fullWidth variant="outlined">
+                    <InputLabel id="product-type-label">Category</InputLabel>
+                    <Select
+                        labelId="product-type-label"
+                        id="product-type-select"
+                        name="type"
+                        value={form.type}
+                        label="Category"
+                        onChange={handleSelectChange}
+                    >
+                        {PRODUCT_TYPES.map((Option) => (
+                            <MenuItem key={Option} value={Option}>
+                                {Option}
+                            </MenuItem>
+                        ))}
+                    </Select>
+                </FormControl>
+
                 <TextField
                     id="title"
                     label="Title"
