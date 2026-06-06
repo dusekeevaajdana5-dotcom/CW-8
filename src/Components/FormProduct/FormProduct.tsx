@@ -1,4 +1,4 @@
-import { type SubmitEvent} from "react";
+import {type SubmitEvent} from "react";
 import {
     Button,
     FormControl,
@@ -14,20 +14,23 @@ import type {Product, ProductType} from "../../types.ts";
 
 interface Props {
     onSubmit: (product: Product) => void;
+    existingProduct?: Product;
+    isEdit?: boolean;
 }
 
 const PRODUCT_TYPES: ProductType[] = ['All', 'Fruits', 'Vegetables', 'Dairy Products', 'Meat', 'Bakery'];
 
 
-const FormProduct = ({ onSubmit }: Props) => {
+const FormProduct = ({ onSubmit, existingProduct, isEdit=false}: Props) => {
 
-    const [form, setForm] = useState<Product>({
+    const [form, setForm] = useState<Product>( existingProduct ? existingProduct :{
         title: "",
         description: "",
         posterUrl: "",
         price: 0,
         type: "All",
     });
+
 
     const handleSelectChange = (e: SelectChangeEvent<ProductType>) => {
         setForm(prev => ({
@@ -107,7 +110,7 @@ const FormProduct = ({ onSubmit }: Props) => {
                     sx={{alignSelf: "center"}}
                     type="submit"
                 >
-                    Add
+                    {isEdit ? "Edit" : "Add" }
                 </Button>
             </Stack>
         </form>

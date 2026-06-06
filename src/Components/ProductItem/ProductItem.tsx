@@ -1,11 +1,16 @@
 import {Button, Card, CardActions, CardContent, CardMedia, Typography} from "@mui/material";
 import type {Product} from "../../types.ts";
+import {useNavigate} from "react-router-dom";
 
 interface Props {
     product: Product;
+    type: string;
 }
 
-const ProductItem = ({product}: Props) => {
+const ProductItem = ({product, type}: Props) => {
+
+    const navigate = useNavigate();
+
     return (
             <Card sx={{ height: "100%" }}>
                 <Typography gutterBottom variant="h5" component="div">
@@ -29,7 +34,7 @@ const ProductItem = ({product}: Props) => {
                     </Typography>
                 </CardContent>
                 <CardActions>
-                    <Button size="small">Edit</Button>
+                    <Button size="small" onClick={() =>{navigate(`/edit-product/${type}`)} }>Edit</Button>
                     <Button size="small">Delete</Button>
                 </CardActions>
             </Card>
